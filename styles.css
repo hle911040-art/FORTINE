@@ -1,0 +1,299 @@
+:root {
+  /* Màu nền và bề mặt giao diện chiến lược */
+  --bg-void: #090d16;
+  --bg-surface: rgba(14, 21, 35, 0.88);
+  --bg-surface-elevated: rgba(22, 33, 54, 0.94);
+  --bg-card: rgba(18, 27, 45, 0.82);
+
+  /* Viền và ánh sáng */
+  --border-subtle: rgba(148, 179, 224, 0.16);
+  --border-strong: rgba(214, 181, 109, 0.45);
+  --shadow-panel: 0 14px 36px rgba(0, 0, 0, 0.55);
+
+  /* Chữ */
+  --text-primary: #f2f5fa;
+  --text-secondary: #a8b7cf;
+  --text-muted: #6f819e;
+
+  /* Điểm nhấn chiến lược */
+  --accent-gold: #e0b252;
+  --accent-gold-soft: rgba(224, 178, 82, 0.18);
+  --accent-cyan: #4cc9f0;
+  --accent-emerald: #38b000;
+  --accent-danger: #e63946;
+
+  /* Màu nhận diện 3 quốc gia Asterra */
+  --nation-aurelia: #d94848;
+  --nation-verdant: #2f9e68;
+  --nation-thalassia: #3b7dd8;
+
+  /* Kích thước chạm và khoảng cách an toàn (iPhone safe area) */
+  --touch-min: 46px;
+  --touch-gap: 10px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Bo góc & chuyển động */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+#app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#game-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#game-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+#ui-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  padding-top: var(--safe-top);
+  padding-right: var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+}
+
+.ui-interactive {
+  pointer-events: auto;
+}
+
+/* Nút thao tác bản đồ ở góc phải dưới */
+.map-controls-cluster {
+  position: fixed;
+  right: calc(14px + var(--safe-right));
+  bottom: calc(18px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--touch-gap);
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.map-control-btn {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.16s var(--ease-smooth), border-color 0.16s var(--ease-smooth),
+    background-color 0.16s var(--ease-smooth);
+}
+
+.map-control-btn:active {
+  transform: scale(0.95);
+}
+
+.map-control-btn.is-active {
+  border-color: var(--accent-gold);
+  background: rgba(34, 46, 70, 0.96);
+  color: var(--accent-gold);
+}
+
+/* Main Menu Overlay */
+.main-menu-screen {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + var(--safe-top)) calc(18px + var(--safe-right))
+    calc(20px + var(--safe-bottom)) calc(18px + var(--safe-left));
+  background: radial-gradient(circle at 50% 25%, rgba(28, 43, 72, 0.52), rgba(7, 11, 19, 0.86));
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 30;
+}
+
+.main-menu-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand-header {
+  text-align: center;
+}
+
+.brand-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.brand-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.16s var(--ease-smooth), border-color 0.16s var(--ease-smooth),
+    background-color 0.16s var(--ease-smooth);
+}
+
+.menu-btn:active {
+  transform: scale(0.98);
+}
+
+.menu-btn--primary {
+  background: linear-gradient(135deg, rgba(224, 178, 82, 0.26), rgba(184, 134, 45, 0.16));
+  border-color: var(--accent-gold);
+  color: #fff6df;
+}
+
+.menu-btn__tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+.menu-status-note {
+  margin: 0;
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--accent-gold);
+}
+
+/* Màn hình ngang trên điện thoại: gọn gàng hơn */
+@media (orientation: landscape) and (max-height: 520px) {
+  .main-menu-card {
+    max-width: 560px;
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .brand-title {
+    font-size: 22px;
+  }
+
+  .menu-actions {
+    gap: 8px;
+  }
+
+  .menu-btn {
+    min-height: 42px;
+    padding: 8px 14px;
+  }
+}
